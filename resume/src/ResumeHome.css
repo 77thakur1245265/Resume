@@ -1,0 +1,205 @@
+/* MAIN WRAPPER (center entire section) */
+.home-wrapper {
+  padding-top: 160px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
+
+  max-width: 1200px;
+  margin: 0 auto;
+
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: 60px;
+}
+
+/* LEFT COLUMN */
+.home-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* PROFILE CARD AREA */
+.profile-wrapper {
+  width: 260px;
+  display: flex;
+  justify-content: center;
+}
+
+.profile-card {
+  width: 100%;
+  background: linear-gradient(135deg, #dfe8ff, #bcd0ff);
+  border-radius: 20px;
+  padding: 28px 22px;
+  box-shadow: 0 8px 22px rgba(40, 60, 120, 0.15);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  transition: 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+}
+
+.profile-img {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: #eef3ff;
+  border: 4px solid #3157a3;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.profile-name {
+  font-size: 1.55rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #0a1f44, #4a7dff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.profile-role {
+  font-size: 1rem;
+  color: #31467a;
+  margin-top: 4px;
+}
+
+/* RIGHT COLUMN */
+.home-right {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.intro-text {
+  max-width: 90%;
+  line-height: 1.65;
+  color: #1c2a4a;
+  font-size: 0.95rem;
+}
+
+/* PROJECT/RESUME/CONTACT CARDS CONTAINER */
+.right-bottom {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+/* FIXED SIZE SMALL CARDS */
+.small-card {
+  width: 130px;
+  height: 140px;
+}
+
+/* Card outer layer */
+.outer {
+  border-radius: 12px;
+  padding: 2px;
+  background: radial-gradient(circle 200px at 0% 0%, #ffffff, #e5eeff);
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.outer:hover {
+  transform: translateY(-4px);
+}
+
+/* Dot animation placeholder */
+.dot {
+  width: 4px;
+  aspect-ratio: 1;
+  background: #2e4a87;
+  border-radius: 50%;
+  position: absolute;
+  right: 12%;
+  top: 12%;
+}
+
+/* Inner small card */
+.card {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: radial-gradient(circle, #eef3ff, #ccd9ff);
+  border: 1px solid #c4d2ff;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #1b2a52, #4280ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.view-btn {
+  margin-top: 8px;
+  padding: 6px 14px;
+  background: #3157a3;
+  color: white;
+  border-radius: 7px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.view-btn:hover {
+  background: #1f3c75;
+}
+
+/* ------------------------- */
+/* RESPONSIVENESS */
+/* ------------------------- */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .home-wrapper {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .intro-text {
+    max-width: 100%;
+  }
+
+  .right-bottom {
+    justify-content: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .home-wrapper {
+    padding-top: 140px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .profile-wrapper {
+    width: 80%;
+  }
+
+  .small-card {
+    width: 85%;
+    height: 145px;
+  }
+
+  .right-bottom {
+    gap: 18px;
+  }
+}

@@ -1,0 +1,217 @@
+/* NAVBAR CONTAINER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 28px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  background: rgb(230, 240, 255);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* NAME BADGE */
+.name-badge {
+  padding: 8px 20px;
+  border-radius: 38px;
+  background: rgba(151, 172, 209, 0.1);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+}
+
+/* NAME TEXT */
+.left h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+
+  background: linear-gradient(90deg, #0a1f44, #3157a3);
+  -webkit-background-clip: text;
+  color: transparent;
+
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+}
+
+/* Underline animation */
+.left h1::before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+
+  width: 0%;
+  height: 3px;
+  background: #3157a3;
+  border-radius: 4px;
+
+  transition: width 0.6s ease;
+}
+
+.left h1:hover::before {
+  width: 100%;
+}
+
+/* ------------------------- */
+/* RIGHT SIDE MENU (DESKTOP) */
+/* ------------------------- */
+.right {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+
+/* ------------------------------------------------------ */
+/* HAMBURGER ICON (Mobile Only) */
+/* ------------------------------------------------------ */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #153e75;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+
+/* Animated hamburger → X */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* ------------------------------------------------------ */
+/* MOBILE MENU */
+/* ------------------------------------------------------ */
+
+@media (max-width: 780px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .right {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+
+    width: 190px;
+    padding: 18px 12px;
+
+    background: rgba(230, 240, 255, 0.97);
+    backdrop-filter: blur(6px);
+
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+    flex-direction: column;
+    gap: 16px;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-12px);
+    transition: 0.3s ease;
+  }
+
+  /* When open */
+  .right.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Buttons smaller inside menu */
+  .cssbuttons-io-button {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ------------------------------------------------------ */
+/* BUTTON STYLE (RESUME, PROJECTS, CONTACT) */
+/* ------------------------------------------------------ */
+
+.cssbuttons-io-button {
+  background: rgba(12, 37, 80, 0.12);
+  color: #153e75;
+
+  padding: 0.35em 3.3em 0.35em 1.2em;
+  font-size: 17px;
+  font-weight: 500;
+
+  font-family: inherit;
+  border-radius: 0.9em;
+  border: none;
+  letter-spacing: 0.05em;
+
+  display: flex;
+  align-items: center;
+  position: relative;
+
+  box-shadow: inset 0 0 1.6em -0.6em #0d2a6b;
+  height: 2.8em;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* BUTTON ICON BOX */
+.cssbuttons-io-button .icon {
+  background: #2b427a;
+  position: absolute;
+
+  right: 0.3em;
+  height: 2.2em;
+  width: 2.2em;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 0.7em;
+  box-shadow: 0.1em 0.1em 0.6em 0.2em rgba(13, 32, 74, 0.4);
+
+  transition: all 0.3s ease;
+}
+
+/* Expand animation */
+.cssbuttons-io-button:hover .icon {
+  width: calc(100% - 0.6em);
+}
+
+/* Arrow icon */
+.cssbuttons-io-button .icon svg {
+  width: 1.1em;
+  color: #9bc9ff;
+  transition: transform 0.3s ease;
+}
+
+.cssbuttons-io-button:hover .icon svg {
+  transform: translateX(0.1em);
+}
+
+.cssbuttons-io-button:active .icon {
+  transform: scale(0.95);
+}
